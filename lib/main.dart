@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/di/injection_container.dart' as di;
 import 'core/theme/app_theme.dart';
-import 'core/theme/theme_extensions.dart';
+import 'core/theme/app_text_styles.dart';
+import 'core/theme/color_helpers.dart';
 import 'core/localization/app_localizations.dart';
 import 'core/localization/app_locale.dart';
 import 'core/localization/locale_extensions.dart';
@@ -79,15 +80,15 @@ class MyHomePage extends StatelessWidget {
           children: [
             Text(
               context.l10n.welcomeMessage,
-              style: context.headlineMedium.copyWith(
-                color: context.textPrimaryColor,
+              style: AppTextStyles.headlineMedium.copyWith(
+                color: ColorHelpers.textPrimaryColor(context),
               ),
             ),
             const SizedBox(height: 16),
             Text(
               context.l10n.designSystemExample,
-              style: context.bodyMedium.copyWith(
-                color: context.textSecondaryColor,
+              style: AppTextStyles.bodyMedium.copyWith(
+                color: ColorHelpers.textSecondaryColor(context),
               ),
             ),
             const SizedBox(height: 24),
@@ -108,8 +109,8 @@ class MyHomePage extends StatelessWidget {
             const SizedBox(height: 24),
             Text(
               'Current locale: ${context.locale.languageCode}',
-              style: context.bodySmall.copyWith(
-                color: context.textTertiaryColor,
+              style: AppTextStyles.bodySmall.copyWith(
+                color: ColorHelpers.textTertiaryColor(context),
               ),
             ),
           ],

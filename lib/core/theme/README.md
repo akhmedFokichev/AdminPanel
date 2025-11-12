@@ -7,15 +7,19 @@
 - `app_colors.dart` - Все цвета приложения
 - `app_fonts.dart` - Константы названий кастомных шрифтов
 - `app_text_styles.dart` - Текстовые стили (Material Design 3) с кастомными шрифтами
+- `app_images.dart` - Константы путей к изображениям
 - `app_theme.dart` - Светлая и темная темы
-- `theme_extensions.dart` - Расширения для удобного доступа к цветам и стилям
+- `theme_extensions.dart` - Расширения для проверки темы (isDarkMode, isLightMode)
+- `color_helpers.dart` - Helper функции для цветов, зависящих от темы
+- `image_extensions.dart` - Расширения для удобного доступа к изображениям
+- `images_README.md` - Документация по работе с изображениями
 - `FONTS_SETUP.md` - Инструкция по настройке кастомных шрифтов
 
 ## Использование
 
 ### Цвета
 
-#### Прямой доступ:
+#### Прямой доступ (рекомендуется):
 ```dart
 import 'package:admin_panel/core/theme/app_colors.dart';
 
@@ -25,30 +29,28 @@ Container(
 )
 ```
 
-#### Через расширения контекста (рекомендуется):
+#### Для цветов, зависящих от темы:
 ```dart
-import 'package:admin_panel/core/theme/theme_extensions.dart';
+import 'package:admin_panel/core/theme/color_helpers.dart';
 
 Container(
-  color: context.primaryColor,
-  child: Text('Text', style: TextStyle(color: context.textPrimaryColor)),
+  color: ColorHelpers.backgroundColor(context),
+  child: Text(
+    'Text',
+    style: TextStyle(color: ColorHelpers.textPrimaryColor(context)),
+  ),
 )
 ```
 
 ### Текстовые стили
 
-#### Прямой доступ:
+#### Прямой доступ (рекомендуется):
 ```dart
 import 'package:admin_panel/core/theme/app_text_styles.dart';
 
 Text('Title', style: AppTextStyles.headlineMedium)
-```
-
-#### Через расширения контекста (рекомендуется):
-```dart
-import 'package:admin_panel/core/theme/theme_extensions.dart';
-
-Text('Title', style: context.headlineMedium)
+Text('Body', style: AppTextStyles.bodyMedium)
+Text('Code', style: AppTextStyles.monospace)
 ```
 
 ### Темы
@@ -139,9 +141,6 @@ ThemeMode.system // Системная тема (по умолчанию)
 ```dart
 // Для кода
 Text('const code = 123;', style: AppTextStyles.monospace)
-
-// Или через расширения
-Text('const code = 123;', style: context.monospaceStyle)
 ```
 
 ## Примеры использования
@@ -153,9 +152,9 @@ Card(
     padding: EdgeInsets.all(16),
     child: Column(
       children: [
-        Text('Title', style: context.titleLarge),
+        Text('Title', style: AppTextStyles.titleLarge),
         SizedBox(height: 8),
-        Text('Description', style: context.bodyMedium),
+        Text('Description', style: AppTextStyles.bodyMedium),
         SizedBox(height: 16),
         ElevatedButton(
           onPressed: () {},
@@ -181,13 +180,58 @@ if (context.isDarkMode) {
 Container(
   padding: EdgeInsets.all(8),
   decoration: BoxDecoration(
-    color: context.successColor.withOpacity(0.1),
+    color: AppColors.success.withOpacity(0.1),
     borderRadius: BorderRadius.circular(8),
   ),
   child: Text(
     'Success message',
-    style: TextStyle(color: context.successColor),
+    style: TextStyle(color: AppColors.success),
   ),
 )
 ```
+
+## Изображения
+
+Все изображения централизованы в `app_images.dart` и доступны через расширения контекста.
+
+### Использование
+
+#### Прямой доступ:
+```dart
+import 'package:admin_panel/core/theme/app_images.dart';
+
+Image.asset(AppImages.logo)
+```
+
+#### С обработкой ошибок и placeholder:
+```dart
+import 'package:admin_panel/core/theme/image_extensions.dart';
+
+// Локальное изображение с placeholder
+context.getImageWithPlaceholder(
+  imagePath,
+  width: 100,
+  height: 100,
+  placeholderPath: AppImages.placeholder,
+)
+
+// Network изображение с placeholder
+context.getNetworkImageWithPlaceholder(
+  'https://example.com/image.jpg',
+  width: 100,
+  height: 100,
+  placeholderPath: AppImages.placeholder,
+)
+```
+
+### Доступные категории изображений
+
+- **Логотипы**: `AppImages.logo`, `AppImages.logoDark`, `AppImages.logoLight`
+- **Иконки навигации**: `AppImages.homeIcon`, `AppImages.settingsIcon`, `AppImages.profileIcon` и др.
+- **Иллюстрации**: `AppImages.emptyState`, `AppImages.errorState`, `AppImages.successState`
+- **Placeholder**: `AppImages.placeholder`, `AppImages.avatarPlaceholder`, `AppImages.productPlaceholder`
+- **Фоны**: `AppImages.backgroundPattern`, `AppImages.backgroundGradient`
+- **Баннеры**: `AppImages.banner1`, `AppImages.banner2`
+
+Подробная документация находится в файле `images_README.md`.
 

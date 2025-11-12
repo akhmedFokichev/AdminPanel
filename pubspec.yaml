@@ -54,3 +54,12 @@ flutter:
   
   # Локализация
   generate: true
+  
+  # Assets (изображения, иконки и т.д.)
+  assets:
+    - assets/images/
+    - assets/images/icons/
+    - assets/images/illustrations/
+    - assets/images/placeholders/
+    - assets/images/backgrounds/
+    - assets/images/banners/
