@@ -15,4 +15,3 @@ extension LocalizationExtension on BuildContext {
   /// Проверить, является ли текущая локаль английской
   bool get isEnglish => locale.languageCode == 'en';
 }
-

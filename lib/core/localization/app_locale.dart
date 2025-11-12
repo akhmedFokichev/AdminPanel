@@ -39,4 +39,3 @@ class AppLocale {
     return locale.languageCode;
   }
 }
-
